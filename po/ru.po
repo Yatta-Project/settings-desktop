@@ -247,6 +247,50 @@ msgstr "Когда любое окно перекрывает док"
 msgid "When not being used"
 msgstr "Когда не используется"
 
+#: src/Views/Dock.vala:100
+msgid "Panel Color"
+msgstr "Цвет панели"
+
+#: src/Views/Dock.vala:102
+msgid "Automatic"
+msgstr "Автоматически"
+
+#: src/Views/Dock.vala:104
+msgid "Transparent"
+msgstr "Прозрачный"
+
+#: src/Views/Dock.vala:105
+msgid "Light"
+msgstr "Светлый"
+
+#: src/Views/Dock.vala:129
+msgid "Frosted Panel"
+msgstr "Матовость панели"
+
+#: src/Views/Dock.vala:131
+msgid "Semi-transparent glass for light and dark modes. Does not affect transparent mode."
+msgstr "Полупрозрачное стекло для светлого и тёмного режимов. Не влияет на прозрачный режим."
+
+#: src/Views/Dock.vala:110
+msgid "Hide Panel"
+msgstr "Скрывать панель"
+
+#: src/Views/Dock.vala:112
+msgid "Always visible"
+msgstr "Всегда видна"
+
+#: src/Views/Dock.vala:114
+msgid "Smart hide"
+msgstr "Умное скрытие"
+
+#: src/Views/Dock.vala:100
+msgid "Task Indicator Color"
+msgstr "Цвет индикаторов задач"
+
+#: src/Views/Dock.vala:111
+msgid "App Icon Color"
+msgstr "Цвет значка приложения"
+
 #: src/Views/Dock.vala:106
 msgid "Panel Translucency"
 msgstr "Прозрачность панели"
