@@ -1,0 +1,1 @@
+option('poisk', type: 'feature', value: 'auto', description: 'Enable Poisk search settings page')

@@ -26,22 +26,38 @@ config_file = configure_file(
     configuration: configuration
 )
 
+plug_deps = [
+    glib_dep,
+    gio_dep,
+    gobject_dep,
+    granite_dep,
+    gtk_dep,
+    hdy_dep,
+    dependency('gexiv2'),
+    posix_dep,
+    switchboard_dep
+]
+
+plug_vala_args = []
+
+poisk_core_dep = dependency('poisk-core', required: get_option('poisk'))
+if poisk_core_dep.found()
+    plug_files += files('Views/Poisk.vala')
+    plug_deps += [
+        poisk_core_dep,
+        dependency('gee-0.8'),
+        dependency('libadwaita-1'),
+    ]
+    plug_vala_args += ['-D', 'HAVE_POISK']
+endif
+
 shared_module(
     meson.project_name(),
     plug_files,
     config_file,
     plug_resources,
-    dependencies: [
-        glib_dep,
-        gio_dep,
-        gobject_dep,
-        granite_dep,
-        gtk_dep,
-        hdy_dep,
-        dependency('gexiv2'),
-        posix_dep,
-        switchboard_dep
-    ],
+    vala_args: plug_vala_args,
+    dependencies: plug_deps,
     install: true,
     install_dir : join_paths(switchboard_plugsdir, 'personal')
 )

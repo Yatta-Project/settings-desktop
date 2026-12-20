@@ -34,6 +34,10 @@ public class PantheonShell.Plug : Switchboard.Plug {
         settings.set ("desktop/appearance", "appearance");
         settings.set ("desktop/dock", "dock");
         settings.set ("desktop/multitasking", "multitasking");
+#if HAVE_POISK
+        settings.set ("desktop/poisk", "poisk");
+        settings.set ("desktop/search", "poisk");
+#endif
         settings.set ("desktop/text", "text");
 
         var provider = new Gtk.CssProvider ();
@@ -58,6 +62,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
 
             var dock = new Dock ();
             var multitasking = new Multitasking ();
+#if HAVE_POISK
+            var poisk = new Poisk ();
+#endif
             var appearance = new Appearance ();
             var text = new Text ();
 
@@ -67,6 +74,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
             stack.add_titled (text, "text", _("Text"));
             stack.add_titled (dock, "dock", _("Dock & Panel"));
             stack.add_titled (multitasking, "multitasking", _("Multitasking"));
+#if HAVE_POISK
+            stack.add_titled (poisk, "poisk", _("Search"));
+#endif
 
             var sidebar = new Switchboard.SettingsSidebar (stack) {
                 show_title_buttons = true
@@ -113,6 +123,11 @@ public class PantheonShell.Plug : Switchboard.Plug {
             case "text":
                 stack.set_visible_child_name ("text");
                 break;
+#if HAVE_POISK
+            case "poisk":
+                stack.set_visible_child_name ("poisk");
+                break;
+#endif
             case "multitasking":
                 stack.set_visible_child_name ("multitasking");
                 break;
@@ -141,6 +156,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
         search_results.set ("%s → %s → %s".printf (display_name, _("Text"), _("Size")), "text");
         search_results.set ("%s → %s → %s".printf (display_name, _("Text"), _("Dyslexia-friendly")), "text");
         search_results.set ("%s → %s".printf (display_name, _("Multitasking")), "multitasking");
+#if HAVE_POISK
+        search_results.set ("%s → %s".printf (display_name, _("Search")), "poisk");
+#endif
         search_results.set ("%s → %s → %s".printf (display_name, _("Multitasking"), _("Hot Corners")), "multitasking");
         search_results.set ("%s → %s → %s".printf (display_name, _("Multitasking"), _("Activate Hot Corners in fullscreen")), "multitasking");
         search_results.set ("%s → %s → %s".printf (display_name, _("Multitasking"), _("Move windows to a new workspace")), "multitasking");

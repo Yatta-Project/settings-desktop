@@ -617,3 +617,6 @@ msgstr "Автор: %s"
 
 #~ msgid "Minimize current window"
 #~ msgstr "Свернуть текущее окно"
+
+msgid "Search"
+msgstr "Поиск"
